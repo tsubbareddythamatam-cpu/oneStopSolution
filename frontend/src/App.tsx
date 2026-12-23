@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Stethoscope, Hospital, FlaskConical, HeartPulse, Globe2, ShieldCheck, FileText, Activity, ScanLine, ShoppingCart, Trash2 } from 'lucide-react'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Stethoscope, Hospital, FlaskConical, HeartPulse, Globe2, ShieldCheck, FileText, Activity, ScanLine, ShoppingCart, Trash2, Menu, X } from 'lucide-react'
 import './App.css'
 
 type Doctor = { id: string; displayName: string; specialty: string; city: string; consultationFee: number; verificationStatus: string }
@@ -33,7 +33,8 @@ function useCart() {
   return cart
 }
 
-const API = 'http://localhost:8080/api/v1'
+const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8080/api/v1'
+const GOOGLE_AUTH_URL = import.meta.env.VITE_GOOGLE_AUTH_URL ?? 'http://localhost:8080/oauth2/authorization/google'
 const testCategories = ['Diabetes','Heart','Pregnancy','Kidney','Thyroid','Cancer','Liver','Breast','COVID','Vitamins','Prostate','Tuberculosis (TB)','Fertility','Anemia','Bone','Lungs','Gastro','Fever','Cervix','Allergy','Autoimmune Disorders']
 const popularTests = ['Fasting Plasma Glucose','Complete Blood Picture (CBP)','Creatinine','Post Lunch Glucose','Glycated Hemoglobin (HbA1c)','Thyroid Profile','Lipid Profile','Complete Urine Examination (CUE)','Liver Function Test (LFT-A)','Thyroid Stimulating Hormone (TSH)- Ultrasensitive','Free T4 (FT4)','T4 Total','Free T3 (FT3)','Anti TPO/A-TPO (Thyroid Peroxidase Antibody) / Anti-Microsomal Antibody','Parathyroid Hormone (iPTH)','Anti TG/ATG (Anti Thyroglobulin Antibody)','Anti Thyroid Antibodies','Thyroglobulin','Erythrocyte Sedimentation Rate (ESR)','Urea','Uric Acid','Random Plasma Glucose','C-Reactive Protein (CRP)','Vitamin B12','Electrolytes','Calcium','Vitamin D Total','Haemogram','SGPT/ALT (Alanine Transaminase)','Hepatitis B Surface Antigen - Automated','Hepatitis C Virus Antibodies - Automated','Bilirubin','SGOT/AST (Aspartate Transaminase)','Liver Basic Profile (Autoimmune)','HBS Ag - Hepatitis B Surface Antigen - Rapid','HCV - Hepatitis C Virus Antibodies - Rapid','Alkaline Phosphatase (ALP)','Bile Salts & Bile Pigments - Urine','Hepatitis B Virus (HBV) PCR - Quantitative','Protein A/G Ratio','Hepatitis B Envelope Antigen','AMA with Dilutions','Free Androgen Index (FAI)','Globulin','Hepatitis B Virus (HBV) PCR - Qualitative','Hepatitis C Virus (HCV) PCR - Qualitative','Hepatitis E Virus Antibodies - IgM','Soluble Liver Antigen (SLA)','Post Breakfast Glucose','Insulin (Fasting)','C-Peptide (Random)','24 Hours Urinary Microalbumin','A1C Derived Average Glucose (ADAG)','Acetone / Ketone Bodies - Urine','HOMA Index (HOMA IR)','Insulin (3 Samples with Glucose)','Insulin (5 Samples with Glucose)','Insulin (Post Prandial)','Insulin (Random)','Beta HCG','Urine for hCG (Pregnancy Test)','Inhibin-A','Ferritin','SARS-CoV-2 IgG (Neutralizing Antibodies)-Quantitative','Prostate Specific Antigen (PSA) - Total','Prostate Specific Antigen (PSA) - Free PSA','PSA with Free PSA Ratio']
 const categoryIllustrations: Record<string, ReactNode> = {
@@ -148,28 +149,31 @@ const radiologyServices = [
 
 function Header() {
   const {items}=useCart()
+  const [menuOpen,setMenuOpen]=useState(false)
+  const navClass=({isActive}:{isActive:boolean})=>isActive?'nav-active':undefined
   return (
     <header className="header">
       <Link className="brand" to="/" aria-label="OneStopSolution home">
         <span className="brand-mark"><HeartPulse size={22} /></span>
         <span>One<span>Stop</span>Solution</span>
       </Link>
-      <nav aria-label="Primary navigation">
-        <Link to="/doctors">Doctors</Link>
-        <Link to="/hospitals">Hospitals</Link>
-        <Link to="/diagnostics">Diagnostics</Link>
-        <Link to="/radiology">Radiology</Link>
-        <Link to="/health-checkups">Health checks</Link>
-        <Link className="cart-link" to="/cart"><ShoppingCart size={17} aria-hidden="true"/>Cart{items.length>0&&<span className="cart-count">{items.length}</span>}</Link>
-        <Link to="/home-care">Home Care</Link>
+      <button className="menu-button" type="button" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={22}/>:<Menu size={22}/>}</button>
+      <nav className={menuOpen?'nav-open':''} aria-label="Primary navigation" onClick={()=>setMenuOpen(false)}>
+        <NavLink className={navClass} to="/doctors">Doctors</NavLink>
+        <NavLink className={navClass} to="/hospitals">Hospitals</NavLink>
+        <NavLink className={navClass} to="/diagnostics">Diagnostics</NavLink>
+        <NavLink className={navClass} to="/radiology">Radiology</NavLink>
+        <NavLink className={navClass} to="/health-checkups">Health checks</NavLink>
+        <NavLink className={navClass} to="/home-care">Home Care</NavLink>
+        <NavLink className={navClass} to="/login">Sign in</NavLink>
       </nav>
-      <div className="header-actions"><Link className="login-link" to="/login">Sign in</Link><Link className="cart-action" to="/cart" aria-label={`Cart, ${items.length} tests`}><ShoppingCart size={19}/>{items.length>0&&<span className="cart-count">{items.length}</span>}</Link><Link className="button small" to="/bookings/new">Book a service</Link></div>
+      <div className="header-actions"><Link className="login-link" to="/login">Sign in</Link><Link className="cart-action" to="/cart" aria-label={`Cart, ${items.length} items`}><ShoppingCart size={19}/>{items.length>0&&<span className="cart-count">{items.length}</span>}</Link><Link className="button small" to="/bookings/new">Book a service</Link></div>
     </header>
   )
 }
 
 function Footer() {
-  return <footer><strong>OneStopSolution</strong><p>Complete healthcare. All in one place.</p><p className="emergency">Not an emergency service. Call local emergency services for urgent medical help.</p></footer>
+  return <footer><strong>OneStopSolution</strong><p>Complete healthcare. All in one place.</p><nav className="footer-links" aria-label="Footer"><Link to="/doctors">Doctors</Link><Link to="/diagnostics">Diagnostics</Link><Link to="/health-checkups">Health checks</Link><Link to="/home-care">Home Care</Link><Link to="/cart">Cart</Link><Link to="/login">Sign in</Link></nav><p className="emergency">Not an emergency service. Call local emergency services for urgent medical help.</p></footer>
 }
 
 function Home() {
@@ -179,7 +183,7 @@ function Home() {
         <div>
           <span className="eyebrow">Healthcare, simplified</span>
           <h1>Right care.<br /><em>Right where you need it.</em></h1>
-          <p>Discover verified doctors, diagnostics and trusted home-care services across Hyderabad.</p>
+          <p>Find doctors, diagnostics and home-care services across Hyderabad — simple, clear and in one place.</p>
           <div className="actions"><Link className="button" to="/doctors">Find a doctor</Link><Link className="button secondary" to="/home-care">Explore home care</Link></div>
         </div>
         <div className="care-visual hero-image-collage" aria-label="Doctor, hospital and diagnostic laboratory services">
@@ -215,7 +219,7 @@ function Home() {
             <span className="featured-icon"><HeartPulse /></span>
             <small>Diagnostics</small>
             <h3>Blood Tests and Scans</h3>
-            <p>Save upto 50% on blood tests and scans</p>
+            <p>Compare tests, packages and prices before you book</p>
             <span className="featured-link">View diagnostics <span aria-hidden="true">→</span></span>
           </Link>
           <Link className="featured-card featured-checkup" to="/health-checkups">
@@ -306,14 +310,29 @@ function Doctors() {
   const [doctors,setDoctors] = useState<Doctor[]>([])
   const [specialty,setSpecialty] = useState('')
   const [city,setCity] = useState('Hyderabad')
+  const [loading,setLoading]=useState(true)
+  const [error,setError]=useState('')
+  const [reload,setReload]=useState(0)
   useEffect(() => {
+    const controller=new AbortController()
     const params = new URLSearchParams()
     if (specialty) params.set('specialty', specialty)
     if (city) params.set('city', city)
-    fetch(`${API}/doctors?${params}`).then(r => r.ok ? r.json() : []).then(setDoctors).catch(() => setDoctors([]))
-  }, [specialty,city])
+    setLoading(true); setError('')
+    const timer=setTimeout(()=>{
+      fetch(`${API}/doctors?${params}`,{signal:controller.signal})
+        .then(r=>{if(!r.ok)throw new Error('Could not load doctors. Please try again.');return r.json()})
+        .then(setDoctors)
+        .catch(reason=>{if(!controller.signal.aborted)setError(reason instanceof Error?reason.message:'Could not load doctors.')})
+        .finally(()=>{if(!controller.signal.aborted)setLoading(false)})
+    },300)
+    return ()=>{clearTimeout(timer);controller.abort()}
+  }, [specialty,city,reload])
   return <main className="page"><div className="page-heading"><span className="eyebrow">Trusted specialists</span><h1>Find a doctor</h1></div>
-    <form className="search-bar" onSubmit={e => e.preventDefault()}><label>Specialty<input value={specialty} onChange={e => setSpecialty(e.target.value)} placeholder="Cardiology" /></label><label>City<input value={city} onChange={e => setCity(e.target.value)} /></label></form>
+    <form className="search-bar" onSubmit={e => e.preventDefault()}><label>Specialty<input value={specialty} onChange={e => setSpecialty(e.target.value)} placeholder="e.g. Cardiology" /></label><label>City<input value={city} onChange={e => setCity(e.target.value)} placeholder="e.g. Hyderabad" /></label></form>
+    {loading&&<p role="status">Loading doctors…</p>}
+    {error&&<div className="catalogue-error" role="alert">{error} <button className="text-button" type="button" onClick={()=>setReload(reload+1)}>Retry</button></div>}
+    {!loading&&!error&&doctors.length===0&&<div className="empty-state"><p>No doctors found for this search. Try another specialty or city.</p><button className="button secondary" type="button" onClick={()=>{setSpecialty('');setCity('Hyderabad')}}>Clear search</button></div>}
     <div className="cards">{doctors.map(d => {
       const specialtyIllustration = specialtyIllustrations[d.specialty] ?? '🩺'
       return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>₹{d.consultationFee}</strong></div><Link className="button small" to="/bookings/new">Book</Link></article>
@@ -323,8 +342,22 @@ function Doctors() {
 
 function HomeCare() {
   const [services,setServices] = useState<Service[]>([])
-  useEffect(() => { fetch(`${API}/home-services`).then(r=>r.json()).then(setServices).catch(()=>setServices([])) }, [])
+  const [loading,setLoading]=useState(true)
+  const [error,setError]=useState('')
+  const [reload,setReload]=useState(0)
+  useEffect(() => {
+    const controller=new AbortController(); setLoading(true); setError('')
+    fetch(`${API}/home-services`,{signal:controller.signal})
+      .then(r=>{if(!r.ok)throw new Error('Could not load home-care services.');return r.json()})
+      .then(setServices)
+      .catch(reason=>{if(!controller.signal.aborted)setError(reason instanceof Error?reason.message:'Could not load services.')})
+      .finally(()=>{if(!controller.signal.aborted)setLoading(false)})
+    return ()=>controller.abort()
+  }, [reload])
   return <main className="page"><div className="page-heading"><span className="eyebrow">Care at home</span><h1>Home healthcare</h1><p className="service-pricing-note">Prices are indicative; confirm availability and final fees when arranging a visit.</p></div>
+    {loading&&<p role="status">Loading services…</p>}
+    {error&&<div className="catalogue-error" role="alert">{error} <button className="text-button" type="button" onClick={()=>setReload(reload+1)}>Retry</button></div>}
+    {!loading&&!error&&services.length===0&&<div className="empty-state">No home-care services are listed yet. Please check again soon.</div>}
     <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From ₹{s.amount}</strong><Link className="button small" to={`/bookings/new?serviceId=${s.id}`}>Request service</Link></article>)}</div>
   </main>
 }
@@ -375,8 +408,8 @@ function Diagnostics() {
     <div className="page-heading"><span className="eyebrow">Hyderabad</span><h1>Book Lab Tests Online</h1></div>
     <h2 className="subheading">Search by category</h2>
     <div className="category-list" aria-label="Filter tests by category">
-      <button className={`category-filter${!category?' selected':''}`} type="button" onClick={()=>{setCategory('');setShowAll(false)}}><span className="category-illustration" aria-hidden="true"><img src="/images/lab-test-icon.png" alt=""/></span><span>All tests</span></button>
-      {testCategories.map(item=><button className={`category-filter${category===item?' selected':''}`} type="button" key={item} onClick={()=>{setCategory(category===item?'':item);setShowAll(false)}}><span className="category-illustration category-emoji" aria-hidden="true">{categoryIllustrations[item]}</span><span>{item}</span></button>)}
+      <button aria-pressed={!category} className={`category-filter${!category?' selected':''}`} type="button" onClick={()=>{setCategory('');setShowAll(false)}}><span className="category-illustration" aria-hidden="true"><img src="/images/lab-test-icon.png" alt=""/></span><span>All tests</span></button>
+      {testCategories.map(item=><button aria-pressed={category===item} className={`category-filter${category===item?' selected':''}`} type="button" key={item} onClick={()=>{setCategory(category===item?'':item);setShowAll(false)}}><span className="category-illustration category-emoji" aria-hidden="true">{categoryIllustrations[item]}</span><span>{item}</span></button>)}
     </div>
     <div className="catalogue-controls">
       <label className="test-search">Search a Test<input value={query} onChange={event=>{setQuery(event.target.value);setShowAll(false)}} placeholder="Search for a test or health checkup" /></label>
@@ -385,7 +418,7 @@ function Diagnostics() {
     <h2 className="subheading">{category&&<><span className="selected-category-name">{category}</span>{' '}</>}Laboratory Services <span className="result-count">{filteredTests.length} tests</span></h2>
     {loading&&<p role="status">Loading tests…</p>}
     {error&&<p className="catalogue-error" role="alert">{error}</p>}
-    {!loading&&!error&&tests.length===0&&<div className="empty-state">No matching tests found.</div>}
+    {!loading&&!error&&tests.length===0&&<div className="empty-state"><p>No matching tests found.</p><button className="button secondary" type="button" onClick={()=>{setQuery('');setCategory('')}}>Clear search</button></div>}
     {!loading&&!error&&tests.length>0&&filteredTests.length===0&&<div className="empty-state">No tests found in this category yet.</div>}
     {!loading&&!error&&displayedTests.length>0&&<div className="test-list">{displayedTests.map(test=><article className="test-card" key={test.id}>
       <div><small>{test.categories.join(' · ')}</small><h2><Link to={`/diagnostics/${test.slug}`}>{test.name}</Link></h2></div>
@@ -515,40 +548,64 @@ function Booking() {
   const requestedServiceId = searchParams.get('serviceId') || ''
   const [services,setServices] = useState<Service[]>([])
   const [message,setMessage] = useState('')
-  useEffect(()=>{fetch(`${API}/home-services`).then(r=>r.json()).then(setServices)},[])
+  const [error,setError]=useState('')
+  const [submitting,setSubmitting]=useState(false)
+  const [serviceId,setServiceId]=useState(requestedServiceId)
+  useEffect(()=>{
+    fetch(`${API}/home-services`).then(r=>{if(!r.ok)throw new Error('x');return r.json()}).then(setServices)
+      .catch(()=>setError('Could not load services. Please refresh and try again.'))
+  },[])
   async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const duration = Number(data.get('duration'))
-    const startAt = new Date(String(data.get('date'))).toISOString()
-    const res = await fetch(`${API}/home-bookings`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:data.get('serviceId'),addressId:null,startAt,durationHours:duration,careRequirements:data.get('requirements')})})
-    if(res.ok){const result=await res.json();setMessage(`Booking ${result.bookingId} created — ${result.status}`)}else{setMessage('Please check the booking details and try again.') }
+    e.preventDefault(); setMessage(''); setError(''); setSubmitting(true)
+    try{
+      const data = new FormData(e.currentTarget)
+      const startAt = new Date(String(data.get('date'))).toISOString()
+      const res = await fetch(`${API}/home-bookings`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:data.get('serviceId'),addressId:null,startAt,durationHours:Number(data.get('duration')),careRequirements:data.get('requirements')})})
+      if(res.ok){const result=await res.json();setMessage(`Booking ${result.bookingId} created — ${result.status}. We will confirm availability before the visit.`)}
+      else setError('Please check the booking details and try again.')
+    }catch{ setError('Could not send your booking. Check your connection and try again.') }
+    finally{ setSubmitting(false) }
   }
-  return <main className="page narrow"><div className="page-heading"><span className="eyebrow">New request</span><h1>Request a service</h1></div>
+  const [minDate]=useState(()=>new Date(Date.now()+60*60*1000).toISOString().slice(0,16))
+  return <main className="page narrow"><div className="page-heading"><span className="eyebrow">New request</span><h1>Request a service</h1><p className="service-pricing-note">Tell us what you need. This is a request — availability and final fee are confirmed before the visit.</p></div>
     <form className="booking-form" onSubmit={submit}>
-      <label>Service<select name="serviceId" defaultValue={requestedServiceId} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name}</option>)}</select></label>
-      <label>Start date<input name="date" type="datetime-local" required /></label>
+      <label>Service<select name="serviceId" value={serviceId} onChange={e=>setServiceId(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name}</option>)}</select></label>
+      <label>Start date & time<input name="date" type="datetime-local" min={minDate} required /></label>
       <label>Duration<select name="duration"><option value="4">4 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></label>
-      <label>Care requirements<textarea name="requirements" maxLength={2000} placeholder="Tell us about the patient's needs" /></label>
-      <button className="button" type="submit">Submit booking</button><button className="text-button" type="button" onClick={()=>navigate(-1)}>Back</button>
+      <label>Care requirements<textarea name="requirements" maxLength={2000} placeholder="Tell us about the patient's needs (optional)" /></label>
+      <button className="button" type="submit" disabled={submitting}>{submitting?'Sending…':'Submit booking'}</button><button className="text-button" type="button" onClick={()=>navigate(-1)}>Back</button>
       {message && <p className="result" role="status">{message}</p>}
+      {error && <p className="catalogue-error" role="alert">{error}</p>}
     </form>
   </main>
 }
 
 function International() {
   const [sent,setSent] = useState(false)
-  async function submit(e:FormEvent<HTMLFormElement>) {e.preventDefault();const d=new FormData(e.currentTarget);const r=await fetch(`${API}/international-enquiries`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name'),email:d.get('email'),country:d.get('country'),treatmentInterest:d.get('interest'),consent:d.get('consent')==='on'})}); if(r.ok)setSent(true)}
+  const [error,setError]=useState('')
+  const [submitting,setSubmitting]=useState(false)
+  async function submit(e:FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setError(''); setSubmitting(true)
+    try{
+      const d=new FormData(e.currentTarget)
+      const r=await fetch(`${API}/international-enquiries`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name'),email:d.get('email'),country:d.get('country'),treatmentInterest:d.get('interest'),consent:d.get('consent')==='on'})})
+      if(r.ok)setSent(true); else setError('Please check your details and try again.')
+    }catch{ setError('Could not send your enquiry. Check your connection and try again.') }
+    finally{ setSubmitting(false) }
+  }
   return <main className="page narrow"><div className="page-heading"><span className="eyebrow">International patients</span><h1>Plan your care journey</h1></div>
-  {sent?<div className="result">Thank you. An international care coordinator will contact you.</div>:<form className="booking-form" onSubmit={submit}><label>Name<input name="name" required /></label><label>Email<input name="email" type="email" required /></label><label>Country<input name="country" required /></label><label>Treatment interest<textarea name="interest" required /></label><label className="check"><input name="consent" type="checkbox" required /> I consent to being contacted about this enquiry.</label><button className="button" type="submit">Send enquiry</button></form>}</main>
+  {sent?<div className="result" role="status">Thank you. An international care coordinator will contact you.</div>:<form className="booking-form" onSubmit={submit}><label>Name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label><label>Country<input name="country" autoComplete="country-name" required /></label><label>Treatment interest<textarea name="interest" required /></label><label className="check"><input name="consent" type="checkbox" required /> I consent to being contacted about this enquiry.</label>{error&&<p className="catalogue-error" role="alert">{error}</p>}<button className="button" type="submit" disabled={submitting}>{submitting?'Sending…':'Send enquiry'}</button></form>}</main>
 }
 
-function Placeholder({title}:{title:string}) { return <main className="page"><div className="page-heading"><span className="eyebrow">OneStopSolution</span><h1>{title}</h1></div><div className="empty-state"><ShieldCheck /><p>This module is ready for partner onboarding and verified operational data.</p></div></main> }
+function Placeholder({title}:{title:string}) { return <main className="page"><div className="page-heading"><span className="eyebrow">OneStopSolution</span><h1>{title}</h1></div><div className="empty-state"><ShieldCheck /><p>This section is coming soon. Meanwhile, you can find doctors, book tests or request home care.</p><div className="actions empty-actions"><Link className="button" to="/doctors">Find a doctor</Link><Link className="button secondary" to="/diagnostics">Book a test</Link><Link className="button secondary" to="/home-care">Home care</Link></div></div></main> }
+function NotFound() { return <main className="page"><div className="page-heading"><span className="eyebrow">404</span><h1>Page not found</h1></div><div className="empty-state"><p>The page you are looking for does not exist or has moved.</p><div className="actions empty-actions"><Link className="button" to="/">Go to home</Link><Link className="button secondary" to="/diagnostics">Book a test</Link></div></div></main> }
 
 function Login() {
   const [method,setMethod] = useState<'password'|'otp'>('password')
   const [message,setMessage] = useState('')
   const [otpSent,setOtpSent] = useState(false)
+  const [mode,setMode]=useState<'login'|'register'>('login')
+  const [submitting,setSubmitting]=useState(false)
   useEffect(() => {
     const result = new URLSearchParams(window.location.search).get('oauth')
     if (result === 'success') setMessage('Signed in with Google successfully.')
@@ -561,15 +618,19 @@ function Login() {
     let path = ''
     let body: object
     if(method==='password') {
-      path = d.get('mode')==='register' ? '/auth/register' : '/auth/login'
-      body = d.get('mode')==='register'
+      path = mode==='register' ? '/auth/register' : '/auth/login'
+      body = mode==='register'
         ? {email:d.get('email'),phone:d.get('phone'),password:d.get('password')}
         : {email:d.get('email'),password:d.get('password')}
     } else {
       path = otpSent ? '/auth/otp/verify' : '/auth/otp/request'
       body = otpSent ? {phone:d.get('phone'),otp:d.get('otp')} : {phone:d.get('phone')}
     }
-    const r = await fetch(`${API}${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    setSubmitting(true)
+    let r: Response
+    try{ r = await fetch(`${API}${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}) }
+    catch{ setSubmitting(false); setMessage('Could not reach the server. Check your connection and try again.'); return }
+    setSubmitting(false)
     if(r.ok) {
       const data = await r.json()
       if(method==='otp' && !otpSent){setOtpSent(true);setMessage('Enter the 6-digit OTP sent to your phone.') }
@@ -577,13 +638,13 @@ function Login() {
     } else setMessage('Authentication failed. Check your details and try again.')
   }
   return <main className="page narrow"><div className="page-heading"><span className="eyebrow">Secure account</span><h1>Sign in to OneStopSolution</h1></div>
-    <div className="auth-tabs" role="tablist"><button className={method==='password'?'active':''} onClick={()=>{setMethod('password');setMessage('')}}>Password</button><button className={method==='otp'?'active':''} onClick={()=>{setMethod('otp');setOtpSent(false);setMessage('')}}>Phone OTP</button></div>
+    <div className="auth-tabs" role="tablist"><button type="button" role="tab" aria-selected={method==='password'} className={method==='password'?'active':''} onClick={()=>{setMethod('password');setMessage('')}}>Password</button><button type="button" role="tab" aria-selected={method==='otp'} className={method==='otp'?'active':''} onClick={()=>{setMethod('otp');setOtpSent(false);setMessage('')}}>Phone OTP</button></div>
     <form className="booking-form" onSubmit={submit}>
-      {method==='password'&&<><label><span>Account action</span><select name="mode"><option value="login">Sign in</option><option value="register">Create account</option></select></label><label>Email<input name="email" type="email" required /></label><label>Phone (registration only)<input name="phone" inputMode="tel" placeholder="+919876543210" /></label><label>Password<input name="password" type="password" minLength={8} required /></label></>}
-      {method==='otp'&&<><label>Phone number<input name="phone" inputMode="tel" placeholder="+919876543210" required /></label>{otpSent&&<label>6-digit OTP<input name="otp" inputMode="numeric" pattern="[0-9]{6}" required /></label>}</>}
-      <button className="button" type="submit">{method==='otp'?(otpSent?'Verify OTP':'Send OTP'):'Continue'}</button>
+      {method==='password'&&<><label><span>Account action</span><select name="mode" value={mode} onChange={e=>setMode(e.target.value as 'login'|'register')}><option value="login">Sign in</option><option value="register">Create account</option></select></label><label>Email<input name="email" type="email" autoComplete="email" required /></label>{mode==='register'&&<label>Phone<input name="phone" inputMode="tel" autoComplete="tel" placeholder="+919876543210" required /></label>}<label>Password<input name="password" type="password" autoComplete={mode==='register'?'new-password':'current-password'} minLength={8} required /></label></>}
+      {method==='otp'&&<><label>Phone number<input name="phone" inputMode="tel" autoComplete="tel" placeholder="+919876543210" required /></label>{otpSent&&<label>6-digit OTP<input name="otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" required /></label>}</>}
+      <button className="button" type="submit" disabled={submitting}>{submitting?'Please wait…':method==='otp'?(otpSent?'Verify OTP':'Send OTP'):'Continue'}</button>
       <div className="auth-divider"><span>or</span></div>
-      <button className="google-button" type="button" onClick={()=>window.location.assign('http://localhost:8080/oauth2/authorization/google')}>
+      <button className="google-button" type="button" onClick={()=>window.location.assign(GOOGLE_AUTH_URL)}>
         <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 38.02 46.98 31.84 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56l7.98-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
         Continue with Google
       </button>
@@ -594,6 +655,7 @@ function Login() {
 
 function AppRoutes() {
   const {pathname} = useLocation()
+  useEffect(()=>{window.scrollTo({top:0})},[pathname])
   const theme = pathname === '/' ? 'home'
     : pathname.startsWith('/login') ? 'login'
     : pathname.startsWith('/doctors') ? 'doctors'
@@ -608,9 +670,10 @@ function AppRoutes() {
     : pathname.startsWith('/home-care') || pathname.startsWith('/nurses') ? 'home-care'
     : 'other'
   return <>
+    <a className="skip-link" href="#main-content">Skip to content</a>
     <Header/>
-    <div className={`route-backdrop route-${theme}`}>
-      <Routes><Route path="/" element={<Home/>}/><Route path="/login" element={<Login/>}/><Route path="/doctors" element={<Doctors/>}/><Route path="/hospitals" element={<Placeholder title="Hospitals & treatments"/>}/><Route path="/diagnostics" element={<Diagnostics/>}/><Route path="/diagnostics/:slug" element={<DiagnosticTestDetails/>}/><Route path="/radiology" element={<Radiology/>}/><Route path="/radiology/:slug" element={<RadiologyDetails/>}/><Route path="/health-checkups" element={<HealthCheckups/>}/><Route path="/cart" element={<Cart/>}/><Route path="/home-care" element={<HomeCare/>}/><Route path="/nurses" element={<HomeCare/>}/><Route path="/patient/dashboard" element={<Placeholder title="Your health records"/>}/><Route path="/bookings/new" element={<Booking/>}/><Route path="/international-patients" element={<International/>}/><Route path="*" element={<Placeholder title="Page not found"/>}/></Routes>
+    <div id="main-content" className={`route-backdrop route-${theme}`}>
+      <Routes><Route path="/" element={<Home/>}/><Route path="/login" element={<Login/>}/><Route path="/doctors" element={<Doctors/>}/><Route path="/hospitals" element={<Placeholder title="Hospitals & treatments"/>}/><Route path="/diagnostics" element={<Diagnostics/>}/><Route path="/diagnostics/:slug" element={<DiagnosticTestDetails/>}/><Route path="/radiology" element={<Radiology/>}/><Route path="/radiology/:slug" element={<RadiologyDetails/>}/><Route path="/health-checkups" element={<HealthCheckups/>}/><Route path="/cart" element={<Cart/>}/><Route path="/home-care" element={<HomeCare/>}/><Route path="/nurses" element={<HomeCare/>}/><Route path="/patient/dashboard" element={<Placeholder title="Your health records"/>}/><Route path="/bookings/new" element={<Booking/>}/><Route path="/international-patients" element={<International/>}/><Route path="*" element={<NotFound/>}/></Routes>
     </div>
     <Footer/>
   </>
