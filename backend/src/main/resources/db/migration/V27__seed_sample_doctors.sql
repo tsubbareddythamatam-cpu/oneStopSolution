@@ -1,0 +1,15 @@
+INSERT INTO providers (id,user_id,provider_type,verification_status,public_profile_status,display_name,specialty,city,postal_code,consultation_fee,currency,created_at)
+VALUES
+  ('10000000-0000-0000-0000-000000000004', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Priya Nair', 'Neurology', 'Hyderabad', '500033', 850, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000005', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Arjun Reddy', 'Dermatology', 'Hyderabad', '500034', 700, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000006', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Meera Iyer', 'Pediatrics', 'Hyderabad', '500035', 800, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000007', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Sana Khan', 'Gynecology', 'Hyderabad', '500036', 900, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000008', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Rohan Desai', 'Ophthalmology', 'Hyderabad', '500037', 650, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000009', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Kavita Menon', 'ENT', 'Hyderabad', '500038', 700, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000010', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Aditya Kulkarni', 'Gastroenterology', 'Hyderabad', '500039', 950, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000011', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Nisha Varma', 'Endocrinology', 'Hyderabad', '500040', 850, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000012', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Farhan Ali', 'Pulmonology', 'Hyderabad', '500041', 800, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000013', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Pooja Shah', 'Oncology', 'Hyderabad', '500042', 1100, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000014', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Rahul Bose', 'Nephrology', 'Hyderabad', '500043', 900, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000015', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Aditi Sen', 'Psychiatry', 'Hyderabad', '500044', 750, 'INR', CURRENT_TIMESTAMP),
+  ('10000000-0000-0000-0000-000000000016', NULL, 'DOCTOR', 'PENDING', 'PUBLISHED', 'Dr. Kiran Rao', 'General Medicine', 'Hyderabad', '500045', 600, 'INR', CURRENT_TIMESTAMP);

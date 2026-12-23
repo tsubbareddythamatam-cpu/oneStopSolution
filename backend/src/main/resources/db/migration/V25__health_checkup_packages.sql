@@ -1,0 +1,45 @@
+CREATE TABLE health_checkup_packages (
+  id UUID PRIMARY KEY,
+  slug VARCHAR(180) NOT NULL UNIQUE,
+  name VARCHAR(220) NOT NULL,
+  parameters_count INTEGER NOT NULL,
+  includes_radiology BOOLEAN NOT NULL,
+  includes_laboratory BOOLEAN NOT NULL,
+  list_price NUMERIC(12,2) NOT NULL,
+  offer_price NUMERIC(12,2) NOT NULL,
+  currency VARCHAR(3) NOT NULL DEFAULT 'INR',
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+INSERT INTO health_checkup_packages
+  (id,slug,name,parameters_count,includes_radiology,includes_laboratory,list_price,offer_price,currency,active)
+VALUES
+  ('40000000-0000-0000-0000-000000000001','general-health-check-basic','OneStopSolution General Health Check - Basic',11,TRUE,TRUE,4140,2500,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000002','master-health-checkup','OneStopSolution Master Health Checkup',19,TRUE,TRUE,12850,7000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000003','general-health-check-advanced','OneStopSolution General Health Check - Advanced',16,TRUE,TRUE,7550,4000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000004','cardiac-profile-basic','OneStopSolution Cardiac Profile - Basic',7,TRUE,TRUE,2910,1600,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000005','diabetic-profile-basic','OneStopSolution Diabetic Profile - Basic',8,FALSE,TRUE,2530,1500,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000006','well-women-checkup-comprehensive','OneStopSolution Well-Women Checkup - Comprehensive',17,TRUE,TRUE,15330,8600,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000007','fever-package-profile','OneStopSolution Fever Package Profile',7,FALSE,TRUE,3400,1950,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000008','fever-panel-i','OneStopSolution Fever Panel - I',7,FALSE,TRUE,4630,4270,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000009','fever-panel-ii','OneStopSolution Fever Panel - II',8,FALSE,TRUE,6830,6080,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000010','fever-panel-iii','OneStopSolution Fever Panel - III',12,FALSE,TRUE,9000,8200,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000011','nephro-package-1','OneStopSolution Nephro Package - 1',5,FALSE,TRUE,1710,1220,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000012','cardiac-profile-advanced','OneStopSolution Cardiac Profile - Advanced',8,TRUE,TRUE,5400,3000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000013','diabetic-profile-advanced','OneStopSolution Diabetic Profile - Advanced',8,TRUE,TRUE,4820,2600,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000014','executive-health-check-men','OneStopSolution Executive Health Check - Men',22,TRUE,TRUE,16200,9000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000015','executive-health-check-women','OneStopSolution Executive Health Check - Women',22,TRUE,TRUE,16750,9000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000016','infertility-female-basic','OneStopSolution Infertility Female - Basic',16,FALSE,TRUE,9890,8000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000017','infertility-female-comprehensive','OneStopSolution Infertility Female - Comprehensive',33,FALSE,TRUE,27540,22600,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000018','infertility-female-advanced','OneStopSolution Infertility Female - Advanced',28,FALSE,TRUE,22840,15600,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000019','infertility-male-comprehensive','OneStopSolution Infertility Male - Comprehensive',19,TRUE,TRUE,16800,16800,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000020','infertility-male-advanced','OneStopSolution Infertility Male - Advanced',18,TRUE,TRUE,16790,13700,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000021','infertility-male-basic','OneStopSolution Infertility Male - Basic',13,TRUE,TRUE,6840,5300,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000022','liver-health-package','OneStopSolution Liver Health Package',7,TRUE,TRUE,4330,3499,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000023','nutrient-panel','OneStopSolution Nutrient Panel',8,FALSE,TRUE,6850,4000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000024','pcod-female-advanced','OneStopSolution PCOD Female - Advanced',15,TRUE,TRUE,10090,8300,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000025','pcod-female-basic','OneStopSolution PCOD Female - Basic',12,TRUE,TRUE,7090,5700,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000026','well-women-checkup-basic','OneStopSolution Well-Women Checkup - Basic',11,TRUE,TRUE,5460,3000,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000027','well-women-checkup-advanced','OneStopSolution Well-Women Checkup - Advanced',17,TRUE,TRUE,13330,7500,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000028','whole-body-checkup-female','OneStopSolution Whole Body Checkup - Female',23,TRUE,TRUE,24750,11900,'INR',TRUE),
+  ('40000000-0000-0000-0000-000000000029','whole-body-checkup-male','OneStopSolution Whole Body Checkup - Male',23,TRUE,TRUE,24200,11900,'INR',TRUE);

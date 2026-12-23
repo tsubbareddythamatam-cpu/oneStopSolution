@@ -1,0 +1,63 @@
+INSERT INTO diagnostic_tests
+  (id,slug,name,category,provider_name,city,preparation,amount,currency,collection_modes,source_url,active)
+VALUES
+  ('30000000-0000-0000-0000-000000000075','hiv-1-2-antibodies-automated','HIV 1 & 2 Antibodies - Automated','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,700,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000076','rheumatoid-factor-ra-factor','Rheumatoid Factor (RA Factor)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,550,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000077','hiv-1-2-antibodies-rapid','HIV 1 & 2 Antibodies - Rapid','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,410,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000078','ana-ifa','ANA - IFA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000079','ana-basic-profile','ANA Basic Profile','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,4800,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000080','anca-p-anca-c-anca','ANCA (p-ANCA & c-ANCA)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,3000,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000081','immunoglobulin-g-igg','Immunoglobulin G (IgG)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,600,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000082','immunoglobulin-a-iga','Immunoglobulin A (IgA)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,600,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000083','asma-anti-smooth-muscle-antibody-ifa','ASMA (Anti Smooth Muscle Antibody) - IFA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1800,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000084','immunoglobulin-m-igm','Immunoglobulin M (IgM)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,600,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000085','immunoglobulin-iga-igm-igg','Immunoglobulin IgA, IgM & IgG','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1700,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000086','ama-anti-mitochondrial-antibodies','AMA (Anti Mitochondrial Antibodies)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000087','ama-m2-anti-mitochondrial-antibodies','AMA M2 (Anti Mitochondrial Antibodies)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000088','ana-extended-profile','ANA Extended Profile','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,6800,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000089','anti-lkm-blot','Anti LKM (Blot)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000090','anti-lkm-elisa','Anti LKM (ELISA)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1600,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000091','anti-nucleosomes','Anti Nucleosomes','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000092','anti-proteinase-3-pr3-line-immunoassay','Anti Proteinase 3 (PR3) - Line Immunoassay','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1800,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000093','anti-smith-sm','Anti Smith (Sm)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000094','anti-dsdna-elisa','Anti dsDNA (ELISA)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000095','anti-dsdna-ifa','Anti dsDNA (IFA)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1800,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000096','asma-with-dilutions','ASMA with Dilutions','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2800,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000097','centromere-b-immunoblot-assay','Centromere B Immunoblot Assay','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000098','dfs70','DFS70','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000099','gastric-profile-autoimmune','Gastric Profile (Autoimmune)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,5000,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000100','gbm','GBM','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000101','gliadin-iga','Gliadin IgA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000102','gliadin-igg','Gliadin IgG','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000103','histones','Histones','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2000,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000104','hla-b27-flow-cytometry','HLA B27 - Flow Cytometry','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2500,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000105','intrinsic-factor-iga','Intrinsic Factor - IgA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2400,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000106','jo-1','Jo-1','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000107','lc-1','LC-1','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000108','pcna','PCNA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000109','pm-scl100','PM-Scl100','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000110','ribosomal-p-protein','Ribosomal P-Protein','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000111','scl-70','SCL-70','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000112','ss-a-ro-60','SS-A (Ro-60)','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000113','ss-b-la','SS-B/LA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000114','canca','cANCA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1900,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000115','nrnp-sm','nRNP/Sm','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000116','panca','pANCA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1900,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000117','ttg-iga-elisa','tTG (IgA) ELISA','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,1200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE),
+  ('30000000-0000-0000-0000-000000000118','ttg-igg-immunoblot-assay','tTG (IgG) Immunoblot Assay','Autoimmune Disorders','Vijaya Diagnostic Centre','Hyderabad',NULL,2200,'INR',NULL,'https://www.vijayadiagnostic.com/',TRUE);
+
+INSERT INTO diagnostic_test_categories (test_id, category)
+SELECT id, 'Autoimmune Disorders'
+FROM diagnostic_tests
+WHERE slug IN (
+  'hiv-1-2-antibodies-automated','rheumatoid-factor-ra-factor','hiv-1-2-antibodies-rapid',
+  'ana-ifa','ana-basic-profile','anca-p-anca-c-anca','immunoglobulin-g-igg','immunoglobulin-a-iga',
+  'asma-anti-smooth-muscle-antibody-ifa','immunoglobulin-m-igm','immunoglobulin-iga-igm-igg',
+  'ama-anti-mitochondrial-antibodies','ama-m2-anti-mitochondrial-antibodies','ama-with-dilutions',
+  'ana-extended-profile','anti-lkm-blot','anti-lkm-elisa','anti-nucleosomes',
+  'anti-proteinase-3-pr3-line-immunoassay','anti-smith-sm','anti-dsdna-elisa','anti-dsdna-ifa',
+  'asma-with-dilutions','centromere-b-immunoblot-assay','dfs70','gastric-profile-autoimmune',
+  'gbm','gliadin-iga','gliadin-igg','histones','hla-b27-flow-cytometry','intrinsic-factor-iga',
+  'jo-1','lc-1','pcna','pm-scl100','ribosomal-p-protein','scl-70','soluble-liver-antigen-sla',
+  'ss-a-ro-60','ss-b-la','canca','nrnp-sm','panca','ttg-iga-elisa','ttg-igg-immunoblot-assay'
+);
