@@ -303,7 +303,7 @@ function HealthCheckups() {
         <p>Tests/Parameters</p>
         <div className="package-includes">{item.includesRadiology&&<span>Radiology Tests</span>}{item.includesLaboratory&&<span>Laboratory Tests</span>}</div>
         <div className="package-prices"><del>{formatPrice(item.listPrice)}</del><strong>{formatPrice(item.offerPrice)}</strong></div>
-        <button className={`button small cart-add-button${items.some(cartItem=>cartItem.id===item.id)?' in-cart':''}`} type="button" aria-label={items.some(cartItem=>cartItem.id===item.id)?`Remove ${item.name} from cart`:`Add ${item.name} to cart`} onClick={()=>items.some(cartItem=>cartItem.id===item.id)?remove(item.id):add({id:item.id,slug:item.slug,name:item.name,amount:item.offerPrice,currency:item.currency,kind:'package',categories:['Health checkup package']})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(cartItem=>cartItem.id===item.id)?'Remove':'Add to cart'}</button>
+        <button className={`button small cart-add-button${items.some(cartItem=>cartItem.id===item.id)?' in-cart':''}`} type="button" aria-label={items.some(cartItem=>cartItem.id===item.id)?`Remove ${item.name} from cart`:`Add ${item.name} to cart`} onClick={()=>items.some(cartItem=>cartItem.id===item.id)?remove(item.id):add({id:item.id,slug:item.slug,name:item.name,amount:item.offerPrice,currency:item.currency,kind:'package',categories:['Health checkup package']})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(cartItem=>cartItem.id===item.id)?'Remove':'Book'}</button>
       </article>
     })}</div>}
   </main>
@@ -425,7 +425,7 @@ function Diagnostics() {
     {!loading&&!error&&tests.length>0&&filteredTests.length===0&&<div className="empty-state">No tests found in this category yet.</div>}
     {!loading&&!error&&displayedTests.length>0&&<div className="test-list">{displayedTests.map(test=><article className="test-card" key={test.id}>
       <div><small>{test.categories.join(' · ')}</small><h2><Link to={`/diagnostics/${test.slug}`}>{test.name}</Link></h2></div>
-      <div className="test-price">{formatINR(test.amount)}<button className={`button small cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" aria-label={items.some(item=>item.id===test.id)?`Remove ${test.name} from cart`:`Add ${test.name} to cart`} onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'Remove':'Add to cart'}</button></div>
+      <div className="test-price">{formatINR(test.amount)}<button className={`button small cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" aria-label={items.some(item=>item.id===test.id)?`Remove ${test.name} from cart`:`Add ${test.name} to cart`} onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'Remove':'Book'}</button></div>
     </article>)}</div>}
     {!loading&&filteredTests.length>10&&<button className="load-more" type="button" onClick={()=>setShowAll(!showAll)}>{showAll?'SHOW LESS':'LOAD MORE'}</button>}
     <section className="home-test-cta">
@@ -493,7 +493,7 @@ function DiagnosticTestDetails() {
         <div><dt>Service area</dt><dd>{test.city}</dd></div>
       </dl>
       <p className="medical-note">Follow the laboratory’s current instructions and consult your healthcare professional if you have questions about preparation or medication.</p>
-      <button className={`button cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" aria-label={items.some(item=>item.id===test.id)?`Remove ${test.name} from cart`:`Add ${test.name} to cart`} onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={17} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'Remove':'Add to cart'}</button>
+      <button className={`button cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" aria-label={items.some(item=>item.id===test.id)?`Remove ${test.name} from cart`:`Add ${test.name} to cart`} onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={17} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'Remove':'Book'}</button>
     </article>
     <p className="source-note">Price and availability may change. OneStopSolution is independent and is not affiliated with {test.providerName}.</p>
   </main>
