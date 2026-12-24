@@ -563,7 +563,7 @@ function Booking() {
     e.preventDefault(); setMessage(''); setError(''); setSubmitting(true)
     try{
       const data = new FormData(e.currentTarget)
-      const startAt = new Date(String(data.get('date'))).toISOString()
+      const startAt = new Date(`${data.get('date')}T${data.get('time')}`).toISOString()
       const res = await fetch(`${API}/home-bookings`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:data.get('serviceId'),addressId:null,startAt,durationHours:Number(data.get('duration')),careRequirements:data.get('requirements')})})
       if(res.ok){const result=await res.json();setMessage(`Booking ${result.bookingId} created — ${result.status}. We will confirm availability before the visit.`)}
       else setError('Please check the booking details and try again.')
@@ -574,7 +574,7 @@ function Booking() {
   return <main className="page narrow"><div className="page-heading"><span className="eyebrow">New request</span><h1>Request a service</h1>{requestedDoctor&&<p className="result" role="status">Appointment request for {requestedDoctor}. Choose a service below or tell us your need in care requirements; availability and fee are confirmed before the visit.</p>}<p className="service-pricing-note">Tell us what you need. This is a request — availability and final fee are confirmed before the visit.</p></div>
     <form className="booking-form" onSubmit={submit}>
       <label>Service<select name="serviceId" value={serviceId} onChange={e=>setServiceId(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name} ({formatINR(s.amount)})</option>)}</select></label>
-      <label>Start date & time<input name="date" type="datetime-local" min={minDate} required /></label>
+      <label>Start date<input name="date" type="date" min={minDate.slice(0,10)} required /></label><label>Start time<input name="time" type="time" required /></label>
       <label>Duration<select name="duration"><option value="4">4 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></label>
       <label>Care requirements<textarea name="requirements" maxLength={2000} placeholder="Tell us about the patient's needs (optional)" /></label>
       <button className="button" type="submit" disabled={submitting}>{submitting?'Sending…':'Submit booking'}</button><button className="text-button" type="button" onClick={()=>navigate(-1)}>Back</button>

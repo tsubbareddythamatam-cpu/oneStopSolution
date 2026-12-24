@@ -125,3 +125,4 @@ footer .emergency{color:#71899a}
 .button{display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .button{gap:12px}
 .button{gap:6px}
+input[type=date],input[type=time]{padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff}
