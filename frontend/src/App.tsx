@@ -165,7 +165,7 @@ function Header() {
         <NavLink className={navClass} to="/radiology">Radiology</NavLink>
         <NavLink className={navClass} to="/health-checkups">Health checks</NavLink>
         <NavLink className={navClass} to="/home-care">Home Care</NavLink>
-        <NavLink className={navClass} to="/login">Sign in</NavLink>
+        
       </nav>
       <div className="header-actions"><Link className="login-link" to="/login">Sign in</Link><Link className="cart-action" to="/cart" aria-label={`Cart, ${items.length} items`}><ShoppingCart size={19}/>{items.length>0&&<span className="cart-count">{items.length}</span>}</Link><Link className="button small" to="/bookings/new">Book a service</Link></div>
     </header>
@@ -358,7 +358,7 @@ function HomeCare() {
     {loading&&<p role="status">Loading services…</p>}
     {error&&<div className="catalogue-error" role="alert">{error} <button className="text-button" type="button" onClick={()=>setReload(reload+1)}>Retry</button></div>}
     {!loading&&!error&&services.length===0&&<div className="empty-state">No home-care services are listed yet. Please check again soon.</div>}
-    <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From ₹{s.amount}</strong><Link className="button small" to={`/bookings/new?serviceId=${s.id}`}>Request service</Link></article>)}</div>
+    <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From ₹{s.amount}</strong><Link className="button small" to={`/bookings/new?serviceId=${s.id}`}><ShoppingCart size={16}/> Book</Link></article>)}</div>
   </main>
 }
 
@@ -569,7 +569,7 @@ function Booking() {
   const [minDate]=useState(()=>new Date(Date.now()+60*60*1000).toISOString().slice(0,16))
   return <main className="page narrow"><div className="page-heading"><span className="eyebrow">New request</span><h1>Request a service</h1><p className="service-pricing-note">Tell us what you need. This is a request — availability and final fee are confirmed before the visit.</p></div>
     <form className="booking-form" onSubmit={submit}>
-      <label>Service<select name="serviceId" value={serviceId} onChange={e=>setServiceId(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name}</option>)}</select></label>
+      <label>Service<select name="serviceId" value={serviceId} onChange={e=>setServiceId(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name} (₹{s.amount})</option>)}</select></label>
       <label>Start date & time<input name="date" type="datetime-local" min={minDate} required /></label>
       <label>Duration<select name="duration"><option value="4">4 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></label>
       <label>Care requirements<textarea name="requirements" maxLength={2000} placeholder="Tell us about the patient's needs (optional)" /></label>
