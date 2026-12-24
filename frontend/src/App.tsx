@@ -147,6 +147,8 @@ const radiologyServices = [
   {slug:'gastroenterology',name:'Gastroenterology',description:'Services focused on conditions affecting the gastrointestinal tract, liver, gallbladder and pancreas.'},
 ]
 
+const formatINR=(amount:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount)
+
 function Header() {
   const {items}=useCart()
   const [menuOpen,setMenuOpen]=useState(false)
@@ -167,13 +169,13 @@ function Header() {
         <NavLink className={navClass} to="/home-care">Home Care</NavLink>
         
       </nav>
-      <div className="header-actions"><Link className="login-link" to="/login">Sign in</Link><Link className="cart-action" to="/cart" aria-label={`Cart, ${items.length} items`}><ShoppingCart size={19}/>{items.length>0&&<span className="cart-count">{items.length}</span>}</Link><Link className="button small" to="/bookings/new">Book a service</Link></div>
+      <div className="header-actions"><Link className="login-link" to="/login">Sign in</Link><Link className="cart-action" to="/cart" aria-label={`Cart, ${items.length} ${items.length===1?'item':'items'}`}><ShoppingCart size={19}/>{items.length>0&&<span className="cart-count">{items.length}</span>}</Link><Link className="button small" to="/bookings/new">Book a service</Link></div>
     </header>
   )
 }
 
 function Footer() {
-  return <footer><strong>OneStopSolution</strong><p>Complete healthcare. All in one place.</p><nav className="footer-links" aria-label="Footer"><Link to="/doctors">Doctors</Link><Link to="/diagnostics">Diagnostics</Link><Link to="/health-checkups">Health checks</Link><Link to="/home-care">Home Care</Link><Link to="/cart">Cart</Link><Link to="/login">Sign in</Link></nav><p className="emergency">Not an emergency service. Call local emergency services for urgent medical help.</p></footer>
+  return <footer><strong>OneStopSolution</strong><p>Complete healthcare. All in one place.</p><nav className="footer-links" aria-label="Footer"><Link to="/doctors">Doctors</Link><Link to="/diagnostics">Diagnostics</Link><Link to="/health-checkups">Health checks</Link><Link to="/home-care">Home Care</Link><Link to="/cart">Cart</Link><Link to="/hospitals">Hospitals</Link><Link to="/radiology">Radiology</Link><Link to="/international-patients">International</Link><Link to="/login">Sign in</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/refund">Refund & cancellation</Link><Link to="/contact">Contact</Link></nav><p className="emergency">Not an emergency service. Call local emergency services for urgent medical help.</p></footer>
 }
 
 function Home() {
@@ -213,6 +215,7 @@ function Home() {
             <span className="featured-icon"><FlaskConical /></span>
             <small>Convenient sample collection</small>
             <h3>Blood Tests @ Home</h3>
+            <p>Home sample collection for supported lab tests</p>
             <span className="featured-link">Explore tests <span aria-hidden="true">→</span></span>
           </Link>
           <Link className="featured-card featured-diagnostics" to="/diagnostics">
@@ -285,7 +288,7 @@ function HealthCheckups() {
     <div className="page-heading"><span className="eyebrow">Preventive care</span><h1>Health Checkup Packages</h1></div>
     <p className="catalogue-intro">Regular health checkups can help identify potential health concerns early. If you have symptoms or health questions, speak with a qualified healthcare professional.</p>
     <h2 className="subheading">Our Health Checkups</h2>
-    <label className="test-search">Search packages<input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search for a test and health checkup" /></label>
+    <label className="test-search">Search packages<input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search health checkup packages" /></label>
     <p className="package-notice">Prices shown are indicative and based on supplied catalogue information. Package availability, price, included tests and booking are not yet confirmed with a provider.</p>
     {loading&&<p role="status">Loading health checkups…</p>}
     {error&&<p className="catalogue-error" role="alert">{error}</p>}
@@ -294,13 +297,13 @@ function HealthCheckups() {
       const discount=Math.round((item.listPrice-item.offerPrice)/item.listPrice*100)
       const formatPrice=(price:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:item.currency,maximumFractionDigits:0}).format(price)
       return <article className="package-card" key={item.id}>
-        <div className="package-card-top"><span className="package-icon"><HeartPulse /></span><span className="package-discount">{discount}% OFF</span></div>
+        <div className="package-card-top"><span className="package-icon"><HeartPulse /></span>{discount>0&&<span className="package-discount">{discount}% OFF</span>}</div>
         <h2>{item.name}</h2>
         <strong className="package-parameters">Parameters Covered {item.parametersCount}</strong>
         <p>Tests/Parameters</p>
         <div className="package-includes">{item.includesRadiology&&<span>Radiology Tests</span>}{item.includesLaboratory&&<span>Laboratory Tests</span>}</div>
         <div className="package-prices"><del>{formatPrice(item.listPrice)}</del><strong>{formatPrice(item.offerPrice)}</strong></div>
-        <button className={`button small cart-add-button${items.some(cartItem=>cartItem.id===item.id)?' in-cart':''}`} type="button" onClick={()=>items.some(cartItem=>cartItem.id===item.id)?remove(item.id):add({id:item.id,slug:item.slug,name:item.name,amount:item.offerPrice,currency:item.currency,kind:'package',categories:['Health checkup package']})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(cartItem=>cartItem.id===item.id)?'REMOVE':'BOOK'}</button>
+        <button className={`button small cart-add-button${items.some(cartItem=>cartItem.id===item.id)?' in-cart':''}`} type="button" aria-label={items.some(cartItem=>cartItem.id===item.id)?`Remove ${item.name} from cart`:`Add ${item.name} to cart`} onClick={()=>items.some(cartItem=>cartItem.id===item.id)?remove(item.id):add({id:item.id,slug:item.slug,name:item.name,amount:item.offerPrice,currency:item.currency,kind:'package',categories:['Health checkup package']})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(cartItem=>cartItem.id===item.id)?'Remove':'Add to cart'}</button>
       </article>
     })}</div>}
   </main>
@@ -335,7 +338,7 @@ function Doctors() {
     {!loading&&!error&&doctors.length===0&&<div className="empty-state"><p>No doctors found for this search. Try another specialty or city.</p><button className="button secondary" type="button" onClick={()=>{setSpecialty('');setCity('Hyderabad')}}>Clear search</button></div>}
     <div className="cards">{doctors.map(d => {
       const specialtyIllustration = specialtyIllustrations[d.specialty] ?? '🩺'
-      return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>₹{d.consultationFee}</strong></div>{d.verificationStatus==='VERIFIED'?<Link className="button small" to={`/bookings/new?doctor=${encodeURIComponent(d.displayName)}`}><ShoppingCart size={16}/> Book</Link>:<span className="button small secondary">Coming soon</span>}</article>
+      return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>{formatINR(d.consultationFee)} <small>per consultation</small></strong></div>{d.verificationStatus==='VERIFIED'?<Link className="button small" aria-label={`Book appointment with ${d.displayName}`} to={`/bookings/new?doctor=${encodeURIComponent(d.displayName)}`}><ShoppingCart size={16}/> Book</Link>:<span className="button small secondary">Coming soon</span>}</article>
     })}</div>
   </main>
 }
@@ -358,7 +361,7 @@ function HomeCare() {
     {loading&&<p role="status">Loading services…</p>}
     {error&&<div className="catalogue-error" role="alert">{error} <button className="text-button" type="button" onClick={()=>setReload(reload+1)}>Retry</button></div>}
     {!loading&&!error&&services.length===0&&<div className="empty-state">No home-care services are listed yet. Please check again soon.</div>}
-    <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From ₹{s.amount}</strong><Link className="button small" to={`/bookings/new?serviceId=${s.id}`}><ShoppingCart size={16}/> Book</Link></article>)}</div>
+    <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From {formatINR(s.amount)}</strong><Link className="button small" aria-label={`Book ${s.name}`} to={`/bookings/new?serviceId=${s.id}`}><ShoppingCart size={16}/> Book</Link></article>)}</div>
   </main>
 }
 
@@ -412,7 +415,7 @@ function Diagnostics() {
       {testCategories.map(item=><button aria-pressed={category===item} className={`category-filter${category===item?' selected':''}`} type="button" key={item} onClick={()=>{setCategory(category===item?'':item);setShowAll(false)}}><span className="category-illustration category-emoji" aria-hidden="true">{categoryIllustrations[item]}</span><span>{item}</span></button>)}
     </div>
     <div className="catalogue-controls">
-      <label className="test-search">Search a Test<input value={query} onChange={event=>{setQuery(event.target.value);setShowAll(false)}} placeholder="Search for a test or health checkup" /></label>
+      <label className="test-search">Search a Test<input value={query} onChange={event=>{setQuery(event.target.value);setShowAll(false)}} placeholder="Search lab tests, e.g. Thyroid Profile" /></label>
       <label className="sort-control">Sort by<select value={sort} onChange={event=>setSort(event.target.value)}><option value="popular">Popular</option><option value="name">Name</option></select></label>
     </div>
     <h2 className="subheading">{category&&<><span className="selected-category-name">{category}</span>{' '}</>}Laboratory Services <span className="result-count">{filteredTests.length} tests</span></h2>
@@ -422,7 +425,7 @@ function Diagnostics() {
     {!loading&&!error&&tests.length>0&&filteredTests.length===0&&<div className="empty-state">No tests found in this category yet.</div>}
     {!loading&&!error&&displayedTests.length>0&&<div className="test-list">{displayedTests.map(test=><article className="test-card" key={test.id}>
       <div><small>{test.categories.join(' · ')}</small><h2><Link to={`/diagnostics/${test.slug}`}>{test.name}</Link></h2></div>
-      <div className="test-price">₹{test.amount}<button className={`button small cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'REMOVE':'BOOK'}</button></div>
+      <div className="test-price">{formatINR(test.amount)}<button className={`button small cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" aria-label={items.some(item=>item.id===test.id)?`Remove ${test.name} from cart`:`Add ${test.name} to cart`} onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={15} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'Remove':'Add to cart'}</button></div>
     </article>)}</div>}
     {!loading&&filteredTests.length>10&&<button className="load-more" type="button" onClick={()=>setShowAll(!showAll)}>{showAll?'SHOW LESS':'LOAD MORE'}</button>}
     <section className="home-test-cta">
@@ -439,7 +442,7 @@ function Radiology() {
       <span className="detail-icon"><ScanLine /></span>
       <h2>{service.name}</h2>
       <p>{service.description}</p>
-      <Link to={`/radiology/${service.slug}`}>Know more <span aria-hidden="true">→</span></Link>
+      <Link to={`/radiology/${service.slug}`} aria-label={`Know more about ${service.name}`}>Know more <span aria-hidden="true">→</span></Link>
     </article>)}</div>
   </main>
 }
@@ -451,7 +454,7 @@ function RadiologyDetails() {
   return <main className="page narrow">
     <Link className="back-link" to="/radiology">← All radiology services</Link>
     <div className="page-heading"><span className="eyebrow">Radiology Services</span><h1>{service.name}</h1></div>
-    <article className="test-detail-card"><p>{service.description}</p><p className="medical-note">Availability, preparation and booking details vary by service. Confirm them with the diagnostic provider before your visit.</p></article>
+    <article className="test-detail-card"><p>{service.description}</p><p className="medical-note">Availability, preparation and booking details vary by service. Confirm them with the diagnostic provider before your visit.</p><div className="actions"><Link className="button" to="/contact">Ask about this service</Link><Link className="button secondary" to="/diagnostics">Browse lab tests</Link></div></article>
   </main>
 }
 
@@ -483,14 +486,14 @@ function DiagnosticTestDetails() {
     <div className="page-heading"><span className="eyebrow">{test.categories.join(' · ')} · {test.city}</span><h1>{test.name}</h1></div>
     <article className="test-detail-card">
       <small>Test details listed by</small><h2>{test.providerName}</h2>
-      <div className="detail-price">₹{test.amount} <span>{test.currency}</span></div>
+      <div className="detail-price">{formatINR(test.amount)}</div>
       <dl className="test-facts">
         <div><dt>Patient preparation</dt><dd>{test.preparation || 'Check preparation instructions with the lab before your test.'}</dd></div>
         <div><dt>Collection options</dt><dd>{test.collectionModes || 'Confirm home collection or lab-visit availability with the lab.'}</dd></div>
         <div><dt>Service area</dt><dd>{test.city}</dd></div>
       </dl>
       <p className="medical-note">Follow the laboratory’s current instructions and consult your healthcare professional if you have questions about preparation or medication.</p>
-      <button className={`button cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={17} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'REMOVE':'BOOK'}</button>
+      <button className={`button cart-add-button${items.some(item=>item.id===test.id)?' in-cart':''}`} type="button" aria-label={items.some(item=>item.id===test.id)?`Remove ${test.name} from cart`:`Add ${test.name} to cart`} onClick={()=>items.some(item=>item.id===test.id)?remove(test.id):add({id:test.id,slug:test.slug,name:test.name,amount:test.amount,currency:test.currency,categories:test.categories})}><ShoppingCart size={17} aria-hidden="true"/>{items.some(item=>item.id===test.id)?'Remove':'Add to cart'}</button>
     </article>
     <p className="source-note">Price and availability may change. OneStopSolution is independent and is not affiliated with {test.providerName}.</p>
   </main>
@@ -506,11 +509,11 @@ function Cart() {
       <span className="cart-empty-icon"><ShoppingCart size={32}/></span>
       <h2>Your cart is ready when you are</h2>
       <p>Browse lab tests and health checkup packages and add the ones you’re considering. Your selections stay here if you refresh.</p>
-      <Link className="button" to="/diagnostics"><FlaskConical size={17}/> Browse lab tests</Link>
+      <div className="actions empty-actions"><Link className="button" to="/diagnostics"><FlaskConical size={17}/> Browse lab tests</Link><Link className="button secondary" to="/health-checkups"><HeartPulse size={17}/> Health checkups</Link></div>
     </div>:<>
       <div className="cart-layout">
         <section className="cart-list-section" aria-label="Selected tests">
-          <div className="cart-list-heading"><h2>Selected tests</h2><span>{items.length} {items.length===1?'test':'tests'}</span></div>
+          <div className="cart-list-heading"><h2>Selected tests</h2><span>{items.length} {items.length===1?'item':'items'}</span></div>
           <div className="cart-items">{items.map(item=><article className="cart-item" key={item.id}>
             <span className="cart-item-icon">{item.kind==='package'?<HeartPulse size={20}/>:<FlaskConical size={20}/>}</span>
             <div className="cart-item-info">
@@ -546,6 +549,7 @@ function Booking() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const requestedServiceId = searchParams.get('serviceId') || ''
+  const requestedDoctor = searchParams.get('doctor') || ''
   const [services,setServices] = useState<Service[]>([])
   const [message,setMessage] = useState('')
   const [error,setError]=useState('')
@@ -567,9 +571,9 @@ function Booking() {
     finally{ setSubmitting(false) }
   }
   const [minDate]=useState(()=>new Date(Date.now()+60*60*1000).toISOString().slice(0,16))
-  return <main className="page narrow"><div className="page-heading"><span className="eyebrow">New request</span><h1>Request a service</h1><p className="service-pricing-note">Tell us what you need. This is a request — availability and final fee are confirmed before the visit.</p></div>
+  return <main className="page narrow"><div className="page-heading"><span className="eyebrow">New request</span><h1>Request a service</h1>{requestedDoctor&&<p className="result" role="status">Appointment request for {requestedDoctor}. Choose a service below or tell us your need in care requirements; availability and fee are confirmed before the visit.</p>}<p className="service-pricing-note">Tell us what you need. This is a request — availability and final fee are confirmed before the visit.</p></div>
     <form className="booking-form" onSubmit={submit}>
-      <label>Service<select name="serviceId" value={serviceId} onChange={e=>setServiceId(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name} (₹{s.amount})</option>)}</select></label>
+      <label>Service<select name="serviceId" value={serviceId} onChange={e=>setServiceId(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option value={s.id} key={s.id}>{s.name} ({formatINR(s.amount)})</option>)}</select></label>
       <label>Start date & time<input name="date" type="datetime-local" min={minDate} required /></label>
       <label>Duration<select name="duration"><option value="4">4 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></label>
       <label>Care requirements<textarea name="requirements" maxLength={2000} placeholder="Tell us about the patient's needs (optional)" /></label>
@@ -596,6 +600,15 @@ function International() {
   return <main className="page narrow"><div className="page-heading"><span className="eyebrow">International patients</span><h1>Plan your care journey</h1></div>
   {sent?<div className="result" role="status">Thank you. An international care coordinator will contact you.</div>:<form className="booking-form" onSubmit={submit}><label>Name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label><label>Country<input name="country" autoComplete="country-name" required /></label><label>Treatment interest<textarea name="interest" required /></label><label className="check"><input name="consent" type="checkbox" required /> I consent to being contacted about this enquiry.</label>{error&&<p className="catalogue-error" role="alert">{error}</p>}<button className="button" type="submit" disabled={submitting}>{submitting?'Sending…':'Send enquiry'}</button></form>}</main>
 }
+
+
+function LegalPage({title,children}:{title:string;children:ReactNode}) {
+  return <main className="page narrow"><div className="page-heading"><span className="eyebrow">OneStopSolution</span><h1>{title}</h1></div><article className="test-detail-card legal-page">{children}</article></main>
+}
+function Privacy() { return <LegalPage title="Privacy Policy"><p>OneStopSolution collects only the details you submit through enquiry, booking and sign-in forms, and uses them to respond to your request and coordinate care with providers you choose.</p><p>We do not sell your personal or health information. Details are shared with a doctor, lab or service provider only as needed to handle your request.</p><p>Your cart selection is stored in your own browser so it survives a refresh. You can clear it any time from the cart page.</p><p>To ask about, correct or delete your details, contact us through the <Link to="/contact">contact page</Link>.</p></LegalPage> }
+function Terms() { return <LegalPage title="Terms of Use"><p>OneStopSolution helps you discover doctors, diagnostics, health checkups and home-care services in Hyderabad. We are a coordination platform, not a hospital, lab or emergency service.</p><p>Listings marked as sample profiles are not verified and cannot be booked. Prices shown are indicative; availability and the final fee are confirmed by the provider before your visit.</p><p>Medical decisions remain between you and your healthcare professional. For urgent medical help, contact local emergency services.</p></LegalPage> }
+function Refund() { return <LegalPage title="Refund & Cancellation"><p>Online payment is not available yet, so no amount is charged through this website or cart.</p><p>For a confirmed booking, cancellation and any refund are handled under the provider's policy. Contact us through the <Link to="/contact">contact page</Link> as early as possible if you need to cancel or reschedule, and we will coordinate with the provider.</p></LegalPage> }
+function Contact() { return <LegalPage title="Contact Us"><p>For help with doctors, tests, home care or an existing request, send an enquiry and our team will respond.</p><div className="actions"><Link className="button" to="/international-patients">Send an enquiry</Link><Link className="button secondary" to="/bookings/new">Request a service</Link></div><p className="medical-note">Not an emergency service. For urgent medical help, call local emergency services.</p></LegalPage> }
 
 function Placeholder({title}:{title:string}) { return <main className="page"><div className="page-heading"><span className="eyebrow">OneStopSolution</span><h1>{title}</h1></div><div className="empty-state"><ShieldCheck /><p>This section is coming soon. Meanwhile, you can find doctors, book tests or request home care.</p><div className="actions empty-actions"><Link className="button" to="/doctors">Find a doctor</Link><Link className="button secondary" to="/diagnostics">Book a test</Link><Link className="button secondary" to="/home-care">Home care</Link></div></div></main> }
 function NotFound() { return <main className="page"><div className="page-heading"><span className="eyebrow">404</span><h1>Page not found</h1></div><div className="empty-state"><p>The page you are looking for does not exist or has moved.</p><div className="actions empty-actions"><Link className="button" to="/">Go to home</Link><Link className="button secondary" to="/diagnostics">Book a test</Link></div></div></main> }
@@ -648,7 +661,7 @@ function Login() {
         <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 38.02 46.98 31.84 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56l7.98-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
         Continue with Google
       </button>
-      {message&&<p className="result" role="status">{message}</p>}
+      <p className="legal-note">By continuing you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>{message&&<p className="result" role="status">{message}</p>}
     </form>
   </main>
 }
@@ -656,6 +669,11 @@ function Login() {
 function AppRoutes() {
   const {pathname} = useLocation()
   useEffect(()=>{window.scrollTo({top:0})},[pathname])
+  useEffect(()=>{
+    const titles:Record<string,string>={'/':'OneStopSolution — Doctors, Tests & Home Care in Hyderabad','/doctors':'Find a Doctor in Hyderabad | OneStopSolution','/hospitals':'Hospitals & Treatments | OneStopSolution','/diagnostics':'Book Lab Tests Online | OneStopSolution','/radiology':'Radiology Services | OneStopSolution','/health-checkups':'Health Checkup Packages | OneStopSolution','/home-care':'Home Healthcare Services | OneStopSolution','/nurses':'Home Healthcare Services | OneStopSolution','/cart':'Your Cart | OneStopSolution','/login':'Sign In | OneStopSolution','/bookings/new':'Request a Service | OneStopSolution','/international-patients':'International Patients | OneStopSolution','/patient/dashboard':'Your Health Records | OneStopSolution','/privacy':'Privacy Policy | OneStopSolution','/terms':'Terms of Use | OneStopSolution','/refund':'Refund & Cancellation | OneStopSolution','/contact':'Contact Us | OneStopSolution'}
+    const detail=pathname.match(/^\/(?:diagnostics|radiology)\/(.+)$/)
+    document.title=titles[pathname]||(detail?`${detail[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())} | OneStopSolution`:'Page Not Found | OneStopSolution')
+  },[pathname])
   const theme = pathname === '/' ? 'home'
     : pathname.startsWith('/login') ? 'login'
     : pathname.startsWith('/doctors') ? 'doctors'
@@ -673,7 +691,7 @@ function AppRoutes() {
     <a className="skip-link" href="#main-content">Skip to content</a>
     <Header/>
     <div id="main-content" className={`route-backdrop route-${theme}`}>
-      <Routes><Route path="/" element={<Home/>}/><Route path="/login" element={<Login/>}/><Route path="/doctors" element={<Doctors/>}/><Route path="/hospitals" element={<Placeholder title="Hospitals & treatments"/>}/><Route path="/diagnostics" element={<Diagnostics/>}/><Route path="/diagnostics/:slug" element={<DiagnosticTestDetails/>}/><Route path="/radiology" element={<Radiology/>}/><Route path="/radiology/:slug" element={<RadiologyDetails/>}/><Route path="/health-checkups" element={<HealthCheckups/>}/><Route path="/cart" element={<Cart/>}/><Route path="/home-care" element={<HomeCare/>}/><Route path="/nurses" element={<HomeCare/>}/><Route path="/patient/dashboard" element={<Placeholder title="Your health records"/>}/><Route path="/bookings/new" element={<Booking/>}/><Route path="/international-patients" element={<International/>}/><Route path="*" element={<NotFound/>}/></Routes>
+      <Routes><Route path="/" element={<Home/>}/><Route path="/login" element={<Login/>}/><Route path="/doctors" element={<Doctors/>}/><Route path="/hospitals" element={<Placeholder title="Hospitals & treatments"/>}/><Route path="/diagnostics" element={<Diagnostics/>}/><Route path="/diagnostics/:slug" element={<DiagnosticTestDetails/>}/><Route path="/radiology" element={<Radiology/>}/><Route path="/radiology/:slug" element={<RadiologyDetails/>}/><Route path="/health-checkups" element={<HealthCheckups/>}/><Route path="/cart" element={<Cart/>}/><Route path="/home-care" element={<HomeCare/>}/><Route path="/nurses" element={<HomeCare/>}/><Route path="/patient/dashboard" element={<Placeholder title="Your health records"/>}/><Route path="/bookings/new" element={<Booking/>}/><Route path="/international-patients" element={<International/>}/><Route path="/privacy" element={<Privacy/>}/><Route path="/terms" element={<Terms/>}/><Route path="/refund" element={<Refund/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes>
     </div>
     <Footer/>
   </>
