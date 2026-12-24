@@ -114,3 +114,4 @@ footer .emergency{color:#71899a}
   .service-card:hover,.featured-card:hover,.radiology-card:hover,.package-card:hover,.cart-item:hover{transform:none}
 }
 @media(max-width:700px){body{font-size:15px}.hero-section h1{font-size:36px}.page-heading h1{font-size:30px}.section-heading h2{font-size:24px}h2{font-size:20px}}
+@media(max-width:700px){.doctor-card .button{padding:8px 14px;font-size:14px;min-height:36px}.doctor-card .button svg{width:16px;height:16px}}

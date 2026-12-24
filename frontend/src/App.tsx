@@ -335,7 +335,7 @@ function Doctors() {
     {!loading&&!error&&doctors.length===0&&<div className="empty-state"><p>No doctors found for this search. Try another specialty or city.</p><button className="button secondary" type="button" onClick={()=>{setSpecialty('');setCity('Hyderabad')}}>Clear search</button></div>}
     <div className="cards">{doctors.map(d => {
       const specialtyIllustration = specialtyIllustrations[d.specialty] ?? '🩺'
-      return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>₹{d.consultationFee}</strong></div><Link className="button small" to="/bookings/new">Book</Link></article>
+      return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>₹{d.consultationFee}</strong></div><Link className="button small" to="/bookings/new"><ShoppingCart size={16}/> Book</Link></article>
     })}</div>
   </main>
 }
