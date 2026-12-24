@@ -161,12 +161,12 @@ function Header() {
       </Link>
       <button className="menu-button" type="button" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={22}/>:<Menu size={22}/>}</button>
       <nav className={menuOpen?'nav-open':''} aria-label="Primary navigation" onClick={()=>setMenuOpen(false)}>
+        <NavLink className={navClass} to="/home-care">Home Care</NavLink>
         <NavLink className={navClass} to="/doctors">Doctors</NavLink>
         <NavLink className={navClass} to="/hospitals">Hospitals</NavLink>
         <NavLink className={navClass} to="/diagnostics">Diagnostics</NavLink>
         <NavLink className={navClass} to="/radiology">Radiology</NavLink>
         <NavLink className={navClass} to="/health-checkups">Health checks</NavLink>
-        <NavLink className={navClass} to="/home-care">Home Care</NavLink>
         
       </nav>
       <div className="header-actions"><Link className="login-link" to="/login">Sign in</Link><Link className="cart-action" to="/cart" aria-label={`Cart, ${items.length} ${items.length===1?'item':'items'}`}><ShoppingCart size={19}/>{items.length>0&&<span className="cart-count">{items.length}</span>}</Link><Link className="button small" to="/bookings/new">Book a service</Link></div>
