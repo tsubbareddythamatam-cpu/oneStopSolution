@@ -156,7 +156,7 @@ function Header() {
   return (
     <header className="header">
       <Link className="brand" to="/" aria-label="OneStopSolution home">
-        <span className="brand-mark"><HeartPulse size={22} /></span>
+        <img src="/logo.webp" alt="OneStopSolution" width="36" height="36" style={{borderRadius:10}}/>
         <span>One<span>Stop</span>Solution</span>
       </Link>
       <button className="menu-button" type="button" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={22}/>:<Menu size={22}/>}</button>
