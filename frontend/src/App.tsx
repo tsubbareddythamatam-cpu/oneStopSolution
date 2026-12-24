@@ -338,7 +338,7 @@ function Doctors() {
     {!loading&&!error&&doctors.length===0&&<div className="empty-state"><p>No doctors found for this search. Try another specialty or city.</p><button className="button secondary" type="button" onClick={()=>{setSpecialty('');setCity('Hyderabad')}}>Clear search</button></div>}
     <div className="cards">{doctors.map(d => {
       const specialtyIllustration = specialtyIllustrations[d.specialty] ?? '🩺'
-      return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>{formatINR(d.consultationFee)} <small>per consultation</small></strong></div>{d.verificationStatus==='VERIFIED'?<Link className="button small" aria-label={`Book appointment with ${d.displayName}`} to={`/bookings/new?doctor=${encodeURIComponent(d.displayName)}`}><ShoppingCart size={16}/> Book</Link>:<span className="button small secondary">Coming soon</span>}</article>
+      return <article className="doctor-card" key={d.id}><span className="doctor-avatar doctor-avatar-illustration" aria-hidden="true">{specialtyIllustration}</span><div><small>{d.verificationStatus==='VERIFIED'?'Verified specialist':'Sample profile'}</small><h2>{d.displayName}</h2><p>{d.specialty} · {d.city}</p><strong>{formatINR(d.consultationFee)} <small>per consultation</small></strong></div>{d.verificationStatus==='VERIFIED'?<Link className="button small" aria-label={`Book appointment with ${d.displayName}`} to={`/bookings/new?doctor=${encodeURIComponent(d.displayName)}`}><ShoppingCart size={16}/>&nbsp;Book</Link>:<span className="button small secondary">Coming soon</span>}</article>
     })}</div>
   </main>
 }
@@ -361,7 +361,7 @@ function HomeCare() {
     {loading&&<p role="status">Loading services…</p>}
     {error&&<div className="catalogue-error" role="alert">{error} <button className="text-button" type="button" onClick={()=>setReload(reload+1)}>Retry</button></div>}
     {!loading&&!error&&services.length===0&&<div className="empty-state">No home-care services are listed yet. Please check again soon.</div>}
-    <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From {formatINR(s.amount)}</strong><Link className="button small" aria-label={`Book ${s.name}`} to={`/bookings/new?serviceId=${s.id}`}><ShoppingCart size={16}/> Book</Link></article>)}</div>
+    <div className="cards">{services.map(s => <article className="service-detail" key={s.id}><span className="detail-icon"><HeartPulse /></span><small>{s.category}</small><h2>{s.name}</h2><p>{s.description}</p><strong>From {formatINR(s.amount)}</strong><Link className="button small" aria-label={`Book ${s.name}`} to={`/bookings/new?serviceId=${s.id}`}><ShoppingCart size={16}/>&nbsp;Book</Link></article>)}</div>
   </main>
 }
 
