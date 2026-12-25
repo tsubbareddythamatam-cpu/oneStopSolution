@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -19,10 +20,13 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api/v1/auth")
 public class AuthController {
     private final JdbcTemplate jdbc;
+    private final boolean devLoginEnabled;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-    public AuthController(JdbcTemplate jdbc) {
+    public AuthController(JdbcTemplate jdbc,
+                          @Value("${app.dev-login.enabled:false}") boolean devLoginEnabled) {
         this.jdbc = jdbc;
+        this.devLoginEnabled = devLoginEnabled;
     }
 
     public record Registration(@Email @NotBlank String email, @NotBlank @Size(min=8,max=72) String password,
@@ -48,7 +52,11 @@ public class AuthController {
     }
 
     @PostMapping("/dev-login")
-    public AuthResponse devLogin(){var id=UUID.randomUUID();jdbc.update("INSERT INTO users(id,email,phone,password_hash,status,created_at) VALUES (?,?,?,?,?,?)",id,"dev-"+id+"@dev.local",null,null,"ACTIVE",Timestamp.from(Instant.now()));return createSession(id,"DEV");}
+    public AuthResponse devLogin(){
+        // Testing only: stays off unless APP_DEV_LOGIN_ENABLED=true is set on the server.
+        // Turn it off before real patients use the site.
+        if (!devLoginEnabled) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        var id=UUID.randomUUID();jdbc.update("INSERT INTO users(id,email,phone,password_hash,status,created_at) VALUES (?,?,?,?,?,?)",id,"dev-"+id+"@dev.local",null,null,"ACTIVE",Timestamp.from(Instant.now()));return createSession(id,"DEV");}
     @PostMapping("/login")
     public AuthResponse login(@jakarta.validation.Valid @RequestBody Login request) {
         var users = jdbc.query("""
