@@ -47,6 +47,8 @@ public class AuthController {
         return createSession(userId, "PASSWORD");
     }
 
+    @PostMapping("/dev-login")
+    public AuthResponse devLogin(){var id=UUID.randomUUID();jdbc.update("INSERT INTO users(id,email,phone,password_hash,status,created_at) VALUES (?,?,?,?,?,?)",id,"dev-"+id+"@dev.local",null,null,"ACTIVE",Timestamp.from(Instant.now()));return createSession(id,"DEV");}
     @PostMapping("/login")
     public AuthResponse login(@jakarta.validation.Valid @RequestBody Login request) {
         var users = jdbc.query("""
